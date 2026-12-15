@@ -11,3 +11,14 @@ export function textoCuota(fila: Fila, moneda: Moneda): string {
 }
 
 export const pct = (x: number): string => (x * 100).toFixed(2).replace('.', ',') + ' %'
+
+/** Agrega puntos de miles mientras se escribe. La coma es el separador decimal (máx. 2 decimales). */
+export function formatearMiles(raw: string): string {
+  const [ent = '', ...resto] = raw.replace(/[^\d,]/g, '').split(',')
+  const miles = ent.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  if (resto.length === 0) return miles
+  return (miles || '0') + ',' + resto.join('').slice(0, 2)
+}
+
+/** Número a texto con formato de entrada: 1415.5 -> "1.415,5" */
+export const numeroAEntrada = (n: number): string => formatearMiles(String(n).replace('.', ','))

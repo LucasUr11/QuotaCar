@@ -43,3 +43,9 @@ export interface Simulacion {
   usado: number
   saldo: number
 }
+
+export interface BlueInfo {
+  estado: 'cargando' | 'ok' | 'error'
+  venta: number | null
+  fecha: string
+}

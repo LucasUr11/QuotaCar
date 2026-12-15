@@ -1,16 +1,29 @@
 import Card from './Card'
-import { Input, Select } from './Field'
+import { Input, InputNumero, Select } from './Field'
+import { money } from '../lib/format'
 import type { ChangeEvent } from 'react'
-import type { FormState } from '../types'
+import type { BlueInfo, FormState } from '../types'
 
 const PLAZOS = [6, 12, 18, 24, 36, 48, 60]
 
 interface Props {
   form: FormState
   set: (p: Partial<FormState>) => void
+  blue: BlueInfo
+  onActualizarBlue: () => void
+  onUsarBlue: (venta: number) => void
 }
 
-export default function Formulario({ form, set }: Props) {
+function textoBlue(b: BlueInfo): string {
+  const cuando = b.fecha ? new Date(b.fecha).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : ''
+  const sufijo = cuando ? ` (${cuando})` : ''
+  if (b.estado === 'cargando') return 'Buscando dólar blue venta…'
+  if (b.estado === 'ok') return `Blue venta: ${money(b.venta ?? 0, 'ARS')}${sufijo ? ' - actualizado' + sufijo.replace('(', '').replace(')', '') : ''}`
+  if (b.venta) return `No se pudo actualizar. Último valor guardado: ${money(b.venta, 'ARS')}${sufijo}`
+  return 'No se pudo traer el dólar blue. Cargalo a mano.'
+}
+
+export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue }: Props) {
   const on = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     set({ [e.target.name]: e.target.value } as Partial<FormState>)
   const togglePlazo = (n: number) =>
@@ -30,7 +43,7 @@ export default function Formulario({ form, set }: Props) {
         <Input label="Vendedor" name="vend" value={form.vend} onChange={on} />
         <Input label="Vehículo a llevar" name="veh" value={form.veh} onChange={on} placeholder="Ej: Toyota Hilux SRV 2024" />
         <div className="grid grid-cols-2 gap-3">
-          <Input label="Precio" name="precio" value={form.precio} onChange={on} inputMode="decimal" />
+          <InputNumero label="Precio" name="precio" value={form.precio} onChange={on} />
           <Select label="Moneda del precio" name="monedaPrecio" value={form.monedaPrecio} onChange={on}>{monedas}</Select>
         </div>
       </Card>
@@ -42,20 +55,37 @@ export default function Formulario({ form, set }: Props) {
           <option value="ambos">Efectivo + vehículo usado</option>
         </Select>
         {form.anticipoTipo !== 'us' && (
-          <Input label="Efectivo (en la moneda del precio)" name="efectivo" value={form.efectivo} onChange={on} inputMode="decimal" />
+          <InputNumero label="Efectivo (en la moneda del precio)" name="efectivo" value={form.efectivo} onChange={on} />
         )}
         {form.anticipoTipo !== 'ef' && (
           <>
             <Input label="Vehículo usado entregado" name="usadoDesc" value={form.usadoDesc} onChange={on} placeholder="Modelo y año" />
-            <Input label="Valor tomado (en la moneda del precio)" name="usadoValor" value={form.usadoValor} onChange={on} inputMode="decimal" />
+            <InputNumero label="Valor tomado (en la moneda del precio)" name="usadoValor" value={form.usadoValor} onChange={on} />
           </>
         )}
         <Select label="Moneda de las cuotas" name="monedaCuota" value={form.monedaCuota} onChange={on}>{monedas}</Select>
-        <Input
+        <InputNumero
           label="Cotización del dólar de referencia (pesos por USD)"
-          name="fx" value={form.fx} onChange={on} inputMode="decimal" placeholder="Ej: 1400"
-          hint="Escribila a mano: dólar blue venta o el valor que quieras usar para negociar."
+          name="fx" value={form.fx} onChange={on} placeholder="Ej: 1.400"
+          hint="Editala a mano (coma para decimales) o traé el dólar blue venta."
         />
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>{textoBlue(blue)}</span>
+          <button
+            type="button" onClick={onActualizarBlue} disabled={blue.estado === 'cargando'}
+            className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
+          >
+            {blue.estado === 'error' ? 'Reintentar' : 'Actualizar blue'}
+          </button>
+          {blue.estado === 'error' && blue.venta !== null && (
+            <button
+              type="button" onClick={() => onUsarBlue(blue.venta as number)}
+              className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+            >
+              Usar último guardado
+            </button>
+          )}
+        </div>
       </Card>
 
       <Card titulo="Financiación">

@@ -3,6 +3,8 @@ import Formulario from './components/Formulario'
 import Resultado from './components/Resultado'
 import { simular } from './lib/finance'
 import { descargarPdf } from './lib/pdf'
+import { numeroAEntrada } from './lib/format'
+import { useDolarBlue } from './hooks/useDolarBlue'
 import type { FormState } from './types'
 
 const INICIAL: FormState = {
@@ -21,6 +23,19 @@ export default function App() {
   const [error, setError] = useState('')
   const set = (p: Partial<FormState>) => setForm((f) => ({ ...f, ...p }))
   const r = useMemo(() => simular(form), [form])
+  const { blue, actualizar } = useDolarBlue()
+
+  const actualizarBlue = async () => {
+    const v = await actualizar()
+    if (v) set({ fx: numeroAEntrada(v) })
+  }
+
+  // Al abrir: trae el blue y, si la cotización está vacía, la completa.
+  useEffect(() => {
+    void actualizar().then((v) => {
+      if (v) setForm((f) => (f.fx ? f : { ...f, fx: numeroAEntrada(v) }))
+    })
+  }, [actualizar])
 
   useEffect(() => {
     try { localStorage.setItem('cf_perfil', JSON.stringify({ conc: form.conc, vend: form.vend })) } catch { /* sin storage */ }
@@ -36,7 +51,7 @@ export default function App() {
     <main className="mx-auto max-w-5xl p-4">
       <h1 className="text-2xl font-bold">Calculadora de financiación</h1>
       <p className="mb-4 text-slate-500 dark:text-slate-400">Elegí las opciones que mejor se adapten a cada cliente. El resultado se actualiza solo.</p>
-      <Formulario form={form} set={set} />
+      <Formulario form={form} set={set} blue={blue} onActualizarBlue={actualizarBlue} onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} />
       <Resultado r={r} />
       {error && <p className="mt-2 text-sm text-orange-700 dark:text-orange-400">{error}</p>}
       <button onClick={pdf} className="mt-4 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">

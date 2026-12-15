@@ -1,4 +1,5 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import type { ChangeEvent,InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import { formatearMiles } from '../lib/format'
 
 const base =
   'w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-slate-900 focus:outline-2 focus:outline-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
@@ -23,4 +24,23 @@ export function Select({ label, children, ...props }: SelectProps) {
       <select className={base} {...props}>{children}</select>
     </div>
   )
+}
+
+export function InputNumero({ onChange, ...props }: InputProps) {
+  const alCambiar = (e: ChangeEvent<HTMLInputElement>) => {
+    const el = e.target
+    const pos = el.selectionStart ?? el.value.length
+    const antes = el.value.slice(0, pos).replace(/\./g, '').length
+    const f = formatearMiles(el.value)
+    let n = 0
+    let i = 0
+    while (i < f.length && n < antes) {
+      if (f[i] !== '.') n++
+      i++
+    }
+    el.value = f
+    el.setSelectionRange(i, i)
+    onChange?.(e)
+  }
+  return <Input inputMode="decimal" {...props} onChange={alCambiar} />
 }
