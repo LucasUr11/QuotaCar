@@ -1,0 +1,45 @@
+export type Moneda = 'ARS' | 'USD'
+export type Sistema = 'fr' | 'di' | 'al'
+export type TipoTasa = 'tna' | 'tea' | 'tnm'
+export type AnticipoTipo = 'ef' | 'us' | 'ambos'
+
+export interface FormState {
+  conc: string
+  cli: string
+  vend: string
+  veh: string
+  precio: string
+  monedaPrecio: Moneda
+  anticipoTipo: AnticipoTipo
+  efectivo: string
+  usadoDesc: string
+  usadoValor: string
+  monedaCuota: Moneda
+  fx: string
+  sistema: Sistema
+  tipoTasa: TipoTasa
+  tasa: string
+  plazos: number[]
+  plazoExtra: string
+  validez: string
+}
+
+export interface Fila {
+  n: number
+  cuotas: number[]
+  total: number
+  interes: number
+}
+
+export interface Simulacion {
+  moneda: Moneda
+  fx: number
+  r: number
+  aviso: string
+  filas: Fila[]
+  precio: number
+  anticipo: number
+  efectivo: number
+  usado: number
+  saldo: number
+}
