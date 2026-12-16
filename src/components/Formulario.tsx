@@ -2,7 +2,7 @@ import Card from './Card'
 import { Input, InputNumero, Select } from './Field'
 import { money } from '../lib/format'
 import type { ChangeEvent } from 'react'
-import type { BlueInfo, FormState } from '../types'
+import type { BlueInfo, FormState, Empleado } from '../types'
 
 const PLAZOS = [6, 12, 18, 24, 36, 48, 60]
 
@@ -12,6 +12,7 @@ interface Props {
   blue: BlueInfo
   onActualizarBlue: () => void
   onUsarBlue: (venta: number) => void
+  empleados: Empleado[]
 }
 
 function textoBlue(b: BlueInfo): string {
@@ -23,7 +24,8 @@ function textoBlue(b: BlueInfo): string {
   return 'No se pudo traer el dólar blue. Cargalo a mano.'
 }
 
-export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue }: Props) {
+export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue, empleados }: Props) {
+
   const on = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     set({ [e.target.name]: e.target.value } as Partial<FormState>)
   const togglePlazo = (n: number) =>
@@ -40,7 +42,12 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
       <Card titulo="Presupuesto">
         <Input label="Concesionaria" name="conc" value={form.conc} onChange={on} placeholder="Nombre que sale en el PDF" />
         <Input label="Cliente" name="cli" value={form.cli} onChange={on} />
-        <Input label="Vendedor" name="vend" value={form.vend} onChange={on} />
+        <Select label="Vendedor" name="vend" value={form.vend} onChange={on}>
+          <option value="">Elegí un vendedor</option>
+          {empleados.map((e) => (
+            <option key={e.id} value={e.nombre}>{e.nombre}</option>
+          ))}
+        </Select>
         <Input label="Vehículo a llevar" name="veh" value={form.veh} onChange={on} placeholder="Ej: Toyota Hilux SRV 2024" />
         <div className="grid grid-cols-2 gap-3">
           <InputNumero label="Precio" name="precio" value={form.precio} onChange={on} />

@@ -6,6 +6,7 @@ import { descargarPdf } from './lib/pdf'
 import { numeroAEntrada } from './lib/format'
 import { useDolarBlue } from './hooks/useDolarBlue'
 import type { FormState } from './types'
+import { useEmpleados } from './hooks/useEmpleados'
 
 const INICIAL: FormState = {
   conc: '', cli: '', vend: '', veh: '', precio: '', monedaPrecio: 'ARS',
@@ -24,6 +25,7 @@ export default function App() {
   const set = (p: Partial<FormState>) => setForm((f) => ({ ...f, ...p }))
   const r = useMemo(() => simular(form), [form])
   const { blue, actualizar } = useDolarBlue()
+  const empleados = useEmpleados()
 
   const actualizarBlue = async () => {
     const v = await actualizar()
@@ -51,7 +53,7 @@ export default function App() {
     <main className="mx-auto max-w-5xl p-4">
       <h1 className="text-2xl font-bold">Calculadora de financiación</h1>
       <p className="mb-4 text-slate-500 dark:text-slate-400">Elegí las opciones que mejor se adapten a cada cliente. El resultado se actualiza solo.</p>
-      <Formulario form={form} set={set} blue={blue} onActualizarBlue={actualizarBlue} onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} />
+      <Formulario form={form} set={set} blue={blue} onActualizarBlue={actualizarBlue} empleados={empleados} onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} />
       <Resultado r={r} />
       {error && <p className="mt-2 text-sm text-orange-700 dark:text-orange-400">{error}</p>}
       <button onClick={pdf} className="mt-4 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">

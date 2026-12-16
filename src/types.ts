@@ -49,3 +49,8 @@ export interface BlueInfo {
   venta: number | null
   fecha: string
 }
+
+export interface Empleado {
+  id: string,
+  nombre: string,
+}
