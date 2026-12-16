@@ -22,6 +22,7 @@ export interface FormState {
   plazos: number[]
   plazoExtra: string
   validez: string
+  vendId: string
 }
 
 export interface Fila {

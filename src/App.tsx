@@ -4,15 +4,21 @@ import Resultado from './components/Resultado'
 import { simular } from './lib/finance'
 import { descargarPdf } from './lib/pdf'
 import { numeroAEntrada } from './lib/format'
+import { guardarPresupuesto } from './data/presupuestos'
 import { useDolarBlue } from './hooks/useDolarBlue'
-import type { FormState } from './types'
 import { useEmpleados } from './hooks/useEmpleados'
+import type { FormState } from './types'
 
 const INICIAL: FormState = {
-  conc: '', cli: '', vend: '', veh: '', precio: '', monedaPrecio: 'ARS',
+  conc: '', cli: '', vend: '', vendId: '', veh: '', precio: '', monedaPrecio: 'ARS',
   anticipoTipo: 'ef', efectivo: '', usadoDesc: '', usadoValor: '',
   monedaCuota: 'ARS', fx: '', sistema: 'fr', tipoTasa: 'tna', tasa: '',
   plazos: [12, 24, 36], plazoExtra: '', validez: '3',
+}
+
+/** Lo que se conserva al limpiar el presupuesto para empezar el siguiente. */
+function limpiar(f: FormState): FormState {
+  return { ...INICIAL, conc: f.conc, vend: f.vend, vendId: f.vendId, fx: f.fx }
 }
 
 function leerPerfil(): Partial<FormState> {
@@ -21,7 +27,8 @@ function leerPerfil(): Partial<FormState> {
 
 export default function App() {
   const [form, setForm] = useState(() => ({ ...INICIAL, ...leerPerfil() }))
-  const [error, setError] = useState('')
+  const [msg, setMsg] = useState<{ ok: boolean; texto: string } | null>(null)
+  const [guardando, setGuardando] = useState(false)
   const set = (p: Partial<FormState>) => setForm((f) => ({ ...f, ...p }))
   const r = useMemo(() => simular(form), [form])
   const { blue, actualizar } = useDolarBlue()
@@ -39,25 +46,54 @@ export default function App() {
     })
   }, [actualizar])
 
+  // Si el vendedor recordado ya no está en la lista, se descarta.
   useEffect(() => {
-    try { localStorage.setItem('cf_perfil', JSON.stringify({ conc: form.conc, vend: form.vend })) } catch { /* sin storage */ }
-  }, [form.conc, form.vend])
+    if (!empleados.length) return
+    const valido = empleados.some((e) => e.id === form.vendId)
+    if (!valido && (form.vendId || form.vend)) set({ vendId: '', vend: '' })
+  }, [empleados, form.vendId, form.vend])
 
-  const pdf = () => {
-    if (!r.precio) return setError('Cargá el precio del vehículo para generar el PDF.')
-    setError('')
+  useEffect(() => {
+    try {
+      localStorage.setItem('cf_perfil', JSON.stringify({ conc: form.conc, vend: form.vend, vendId: form.vendId }))
+    } catch { /* sin storage */ }
+  }, [form.conc, form.vend, form.vendId])
+
+  const generar = async () => {
+    if (!r.precio) return setMsg({ ok: false, texto: 'Cargá el precio del vehículo para generar el PDF.' })
+    setMsg(null)
+    setGuardando(true)
+    try {
+      await guardarPresupuesto(form, r)
+    } catch (e) {
+      console.error('No se pudo guardar el presupuesto', e)
+      descargarPdf(form, r)
+      setGuardando(false)
+      setMsg({ ok: false, texto: 'El PDF se descargó, pero no se pudo guardar en el historial. El formulario se conservó para que puedas reintentar.' })
+      return
+    }
     descargarPdf(form, r)
+    setForm(limpiar(form))
+    setGuardando(false)
+    setMsg({ ok: true, texto: 'Presupuesto guardado en el historial y PDF descargado.' })
   }
 
   return (
     <main className="mx-auto max-w-5xl p-4">
       <h1 className="text-2xl font-bold">Calculadora de financiación</h1>
       <p className="mb-4 text-slate-500 dark:text-slate-400">Elegí las opciones que mejor se adapten a cada cliente. El resultado se actualiza solo.</p>
-      <Formulario form={form} set={set} blue={blue} onActualizarBlue={actualizarBlue} empleados={empleados} onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} />
+      <Formulario form={form} set={set} blue={blue} onActualizarBlue={actualizarBlue} onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} empleados={empleados} />
       <Resultado r={r} />
-      {error && <p className="mt-2 text-sm text-orange-700 dark:text-orange-400">{error}</p>}
-      <button onClick={pdf} className="mt-4 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">
-        Descargar presupuesto en PDF
+      {msg && (
+        <p className={'mt-2 text-sm ' + (msg.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-orange-700 dark:text-orange-400')}>
+          {msg.texto}
+        </p>
+      )}
+      <button
+        onClick={generar} disabled={guardando}
+        className="mt-4 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700 disabled:opacity-60"
+      >
+        {guardando ? 'Guardando…' : 'Guardar y descargar PDF'}
       </button>
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
         Valores orientativos, sujetos a aprobación crediticia. No incluyen gastos de otorgamiento, sellados ni seguros.

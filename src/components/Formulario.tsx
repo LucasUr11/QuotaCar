@@ -42,10 +42,18 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
       <Card titulo="Presupuesto">
         <Input label="Concesionaria" name="conc" value={form.conc} onChange={on} placeholder="Nombre que sale en el PDF" />
         <Input label="Cliente" name="cli" value={form.cli} onChange={on} />
-        <Select label="Vendedor" name="vend" value={form.vend} onChange={on}>
+        <Select
+          label="Vendedor"
+          name="vendId"
+          value={form.vendId}
+          onChange={(e) => {
+            const emp = empleados.find((x) => x.id === e.target.value)
+            set({ vendId: emp?.id ?? '', vend: emp?.nombre ?? '' })
+          }}
+        >
           <option value="">Elegí un vendedor</option>
           {empleados.map((e) => (
-            <option key={e.id} value={e.nombre}>{e.nombre}</option>
+            <option key={e.id} value={e.id}>{e.nombre}</option>
           ))}
         </Select>
         <Input label="Vehículo a llevar" name="veh" value={form.veh} onChange={on} placeholder="Ej: Toyota Hilux SRV 2024" />
