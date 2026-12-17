@@ -55,3 +55,18 @@ export interface Empleado {
   id: string,
   nombre: string,
 }
+
+export interface PresupuestoGuardado {
+  id: string
+  creadoEn: Date | null
+  vendedorId: string
+  vendedorNombre: string
+  concesionaria: string
+  cliente: string
+  vehiculo: string
+  moneda: Moneda
+  precio: number
+  anticipo: number
+  saldo: number
+  form: FormState
+}

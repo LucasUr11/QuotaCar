@@ -38,10 +38,23 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
   )
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       <Card titulo="Presupuesto">
-        <Input label="Concesionaria" name="conc" value={form.conc} onChange={on} placeholder="Nombre que sale en el PDF" />
-        <Input label="Cliente" name="cli" value={form.cli} onChange={on} />
+        <Input 
+          label="Concesionaria" 
+          name="conc" 
+          value={form.conc} 
+          onChange={on} 
+          placeholder="Nombre que sale en el PDF" 
+        />
+        
+        <Input 
+          label="Cliente" 
+          name="cli" 
+          value={form.cli} 
+          onChange={on} 
+        />
+
         <Select
           label="Vendedor"
           name="vendId"
@@ -56,45 +69,99 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
             <option key={e.id} value={e.id}>{e.nombre}</option>
           ))}
         </Select>
-        <Input label="Vehículo a llevar" name="veh" value={form.veh} onChange={on} placeholder="Ej: Toyota Hilux SRV 2024" />
+
+        <Input 
+          label="Vehículo a llevar" 
+          name="veh" 
+          value={form.veh} 
+          onChange={on} 
+          placeholder="Ej: Toyota Hilux SRV 2024" 
+        />
+
         <div className="grid grid-cols-2 gap-3">
-          <InputNumero label="Precio" name="precio" value={form.precio} onChange={on} />
-          <Select label="Moneda del precio" name="monedaPrecio" value={form.monedaPrecio} onChange={on}>{monedas}</Select>
+          <InputNumero 
+            label="Precio" 
+            name="precio" 
+            value={form.precio} 
+            onChange={on} 
+          />
+          <Select 
+            label="Moneda del precio" 
+            name="monedaPrecio" 
+            value={form.monedaPrecio} 
+            onChange={on}
+          >
+            {monedas}
+          </Select>
         </div>
       </Card>
 
       <Card titulo="Anticipo">
-        <Select label="Cómo entrega el cliente" name="anticipoTipo" value={form.anticipoTipo} onChange={on}>
+        <Select 
+          label="Cómo entrega el cliente" 
+          name="anticipoTipo" 
+          value={form.anticipoTipo} 
+          onChange={on}
+        >
           <option value="ef">Efectivo</option>
           <option value="us">Vehículo usado</option>
           <option value="ambos">Efectivo + vehículo usado</option>
         </Select>
         {form.anticipoTipo !== 'us' && (
-          <InputNumero label="Efectivo (en la moneda del precio)" name="efectivo" value={form.efectivo} onChange={on} />
+          <InputNumero 
+            label="Efectivo (en la moneda del precio)" 
+            name="efectivo" 
+            value={form.efectivo} 
+            onChange={on} 
+          />
         )}
         {form.anticipoTipo !== 'ef' && (
           <>
-            <Input label="Vehículo usado entregado" name="usadoDesc" value={form.usadoDesc} onChange={on} placeholder="Modelo y año" />
-            <InputNumero label="Valor tomado (en la moneda del precio)" name="usadoValor" value={form.usadoValor} onChange={on} />
+            <Input 
+              label="Vehículo usado entregado" 
+              name="usadoDesc" 
+              value={form.usadoDesc} 
+              onChange={on} 
+              placeholder="Modelo y año" 
+            />
+            <InputNumero 
+              label="Valor tomado (en la moneda del precio)" 
+              name="usadoValor" 
+              value={form.usadoValor} 
+              onChange={on} 
+            />
           </>
         )}
-        <Select label="Moneda de las cuotas" name="monedaCuota" value={form.monedaCuota} onChange={on}>{monedas}</Select>
+
+        <Select 
+          label="Moneda de las cuotas" 
+          name="monedaCuota" 
+          value={form.monedaCuota} 
+          onChange={on}
+        >
+          {monedas}
+        </Select>
+        
         <InputNumero
           label="Cotización del dólar de referencia (pesos por USD)"
           name="fx" value={form.fx} onChange={on} placeholder="Ej: 1.400"
           hint="Editala a mano (coma para decimales) o traé el dólar blue venta."
         />
+
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span>{textoBlue(blue)}</span>
           <button
-            type="button" onClick={onActualizarBlue} disabled={blue.estado === 'cargando'}
+            type="button" 
+            onClick={onActualizarBlue} 
+            disabled={blue.estado === 'cargando'}
             className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
           >
             {blue.estado === 'error' ? 'Reintentar' : 'Actualizar blue'}
           </button>
           {blue.estado === 'error' && blue.venta !== null && (
             <button
-              type="button" onClick={() => onUsarBlue(blue.venta as number)}
+              type="button" 
+              onClick={() => onUsarBlue(blue.venta as number)}
               className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
               Usar último guardado
@@ -104,29 +171,67 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
       </Card>
 
       <Card titulo="Financiación">
-        <Select label="Sistema de cuotas" name="sistema" value={form.sistema} onChange={on}>
+        <Select 
+          label="Sistema de cuotas" 
+          name="sistema" 
+          value={form.sistema} 
+          onChange={on}
+        >
           <option value="fr">Francés (cuota fija)</option>
           <option value="di">Interés directo (cuota fija simple)</option>
           <option value="al">Alemán (cuota decreciente)</option>
         </Select>
+        
         <div className="grid grid-cols-2 gap-3">
-          <Select label="Tipo de tasa" name="tipoTasa" value={form.tipoTasa} onChange={on}>
+          <Select 
+            label="Tipo de tasa" 
+            name="tipoTasa" 
+            value={form.tipoTasa} 
+            onChange={on}
+          >
             <option value="tna">TNA (anual nominal)</option>
             <option value="tea">TEA (anual efectiva)</option>
             <option value="tnm">Mensual</option>
           </Select>
-          <Input label="Tasa (%)" name="tasa" value={form.tasa} onChange={on} inputMode="decimal" />
+          
+          <Input 
+            label="Tasa (%)" 
+            name="tasa" 
+            value={form.tasa} 
+            onChange={on} 
+            inputMode="decimal" 
+          />
         </div>
+        
         <p className="mb-1 mt-3 text-sm text-slate-500 dark:text-slate-400">Plazos a mostrar (cuotas)</p>
+        
         <div className="flex flex-wrap gap-2">
           {PLAZOS.map((n) => (
             <label key={n} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700">
-              <input type="checkbox" checked={form.plazos.includes(n)} onChange={() => togglePlazo(n)} /> {n}
+              <input 
+                type="checkbox" 
+                checked={form.plazos.includes(n)} 
+                onChange={() => togglePlazo(n)} 
+              /> {n}
             </label>
           ))}
         </div>
-        <Input label="Otro plazo (opcional)" name="plazoExtra" value={form.plazoExtra} onChange={on} inputMode="numeric" placeholder="Ej: 30" />
-        <Input label="Validez del presupuesto (días)" name="validez" value={form.validez} onChange={on} inputMode="numeric" />
+
+        <Input 
+          label="Otro plazo (opcional)" 
+          name="plazoExtra" 
+          value={form.plazoExtra} 
+          onChange={on} 
+          inputMode="numeric" 
+          placeholder="Ej: 30" 
+        />
+        <Input 
+          label="Validez del presupuesto (días)" 
+          name="validez" 
+          value={form.validez} 
+          onChange={on} 
+          inputMode="numeric" 
+        />
       </Card>
     </div>
   )

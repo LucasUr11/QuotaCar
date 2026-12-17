@@ -6,7 +6,7 @@ import type { FormState, Simulacion, Sistema, TipoTasa } from '../types'
 const SISTEMAS: Record<Sistema, string> = { fr: 'Francés (cuota fija)', di: 'Interés directo', al: 'Alemán (cuota decreciente)' }
 const TASAS: Record<TipoTasa, string> = { tna: 'TNA', tea: 'TEA', tnm: 'mensual' }
 
-export function descargarPdf(f: FormState, r: Simulacion): void {
+export function descargarPdf(f: FormState, r: Simulacion, fecha: Date = new Date()): void {
   const m = r.moneda
   const d = new jsPDF({ unit: 'mm', format: 'a4' })
   const L = 18, R = 192
@@ -16,7 +16,7 @@ export function descargarPdf(f: FormState, r: Simulacion): void {
   d.text(f.conc || 'Presupuesto de financiación', L, y)
   y += 8
   d.setFont('helvetica', 'normal').setFontSize(11).setTextColor(90)
-  d.text('Presupuesto de financiación - ' + new Date().toLocaleDateString('es-AR'), L, y)
+  d.text('Presupuesto de financiación - ' + fecha.toLocaleDateString('es-AR'), L, y)
   y += 4
   d.setDrawColor(200).line(L, y, R, y)
   y += 9

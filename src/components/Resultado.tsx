@@ -2,6 +2,7 @@ import { money, textoCuota, pct } from '../lib/format'
 import type { Simulacion } from '../types'
 
 export default function Resultado({ r }: { r: Simulacion }) {
+  
   const m = r.moneda
   const cajas: [string, string][] = [
     ['Precio', money(r.precio, m)],
@@ -9,19 +10,25 @@ export default function Resultado({ r }: { r: Simulacion }) {
     ['Saldo a financiar', money(r.saldo, m)],
     ['Tasa mensual', pct(r.r)],
   ]
+  
   return (
     <>
       <div className="my-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         {cajas.map(([k, v], i) => (
-          <div key={k} className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+          <div 
+            key={k} 
+            className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+          >
             <small className="block text-xs text-slate-500 dark:text-slate-400">{k}</small>
             <b className={'text-lg ' + (i === 2 ? 'text-emerald-600 dark:text-emerald-400' : '')}>{v}</b>
           </div>
         ))}
       </div>
+
       {r.aviso && <p className="mb-2 text-sm text-orange-700 dark:text-orange-400">{r.aviso}</p>}
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <table className="w-full whitespace-nowrap text-right">
+          
           <thead className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <tr className="border-b border-slate-200 dark:border-slate-800">
               <th className="p-3 text-left">Cuotas</th>
@@ -30,6 +37,7 @@ export default function Resultado({ r }: { r: Simulacion }) {
               <th className="p-3">Interés total</th>
             </tr>
           </thead>
+          
           <tbody>
             {r.filas.map((f) => (
               <tr key={f.n} className="border-b border-slate-100 last:border-0 dark:border-slate-800">
