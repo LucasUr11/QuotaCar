@@ -38,7 +38,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
   )
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       <Card titulo="Presupuesto">
         <Input 
           label="Concesionaria" 
@@ -148,13 +148,14 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
           hint="Editala a mano (coma para decimales) o traé el dólar blue venta."
         />
 
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>{textoBlue(blue)}</span>
+        <div className="mt-4 rounded-2xl bg-slate-100/80 p-3 text-xs text-slate-500 dark:bg-slate-950/60 dark:text-slate-400">
+          <p className="mb-2 leading-relaxed">{textoBlue(blue)}</p>
+          <div className="flex flex-wrap items-center gap-2">
           <button
             type="button" 
             onClick={onActualizarBlue} 
             disabled={blue.estado === 'cargando'}
-            className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="rounded-xl bg-white px-3 py-2 font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-px hover:text-marca-navy disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
           >
             {blue.estado === 'error' ? 'Reintentar' : 'Actualizar blue'}
           </button>
@@ -162,11 +163,12 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
             <button
               type="button" 
               onClick={() => onUsarBlue(blue.venta as number)}
-              className="rounded-md border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              className="rounded-xl bg-acento/15 px-3 py-2 font-semibold text-amber-800 transition hover:bg-acento/25 dark:text-amber-300"
             >
               Usar último guardado
             </button>
           )}
+          </div>
         </div>
       </Card>
 
@@ -203,13 +205,14 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
           />
         </div>
         
-        <p className="mb-1 mt-3 text-sm text-slate-500 dark:text-slate-400">Plazos a mostrar (cuotas)</p>
+        <p className="mb-2 mt-5 text-sm font-semibold text-slate-600 dark:text-slate-300">Plazos a mostrar (cuotas)</p>
         
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-950/50">
           {PLAZOS.map((n) => (
-            <label key={n} className="flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-700">
+            <label key={n} className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium shadow-sm transition has-[:checked]:border-amber-300 has-[:checked]:bg-amber-100 has-[:checked]:text-marca-navy dark:border-slate-700 dark:bg-slate-900 dark:has-[:checked]:border-amber-500/60 dark:has-[:checked]:bg-amber-500/20 dark:has-[:checked]:text-amber-200">
               <input 
-                type="checkbox" 
+                type="checkbox"
+                className="accent-acento"
                 checked={form.plazos.includes(n)} 
                 onChange={() => togglePlazo(n)} 
               /> {n}

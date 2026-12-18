@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+@theme {
+    --color-marca-navy: #0f172a;
+    --color.marca.turquesa: #0d9488;
+    --color-marca-verde: #10b981;
+    --color-acento: #f59e0b;
+    --color-fondo: #f1f5f9;
+}

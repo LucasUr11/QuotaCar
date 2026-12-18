@@ -8,7 +8,7 @@ import { Input, Select } from '../components/Field'
 import type { PresupuestoGuardado } from '../types'
 
 const btn =
-  'rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+  'rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-px hover:border-amber-300 hover:text-marca-navy dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-500/60'
 
 export default function Historial() {
   const [items, setItems] = useState<PresupuestoGuardado[] | null>(null)
@@ -46,60 +46,71 @@ export default function Historial() {
 
   return (
     <main className="mx-auto max-w-5xl p-4">
-      <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Historial de presupuestos</h1>
-        <button type="button" onClick={cargar} className={btn}>Actualizar</button>
+      <div className="mb-5 flex items-center justify-between gap-3 rounded-[1.75rem] bg-marca-navy px-5 py-5 text-white shadow-[0_18px_50px_-32px_rgba(15,23,42,0.65)]">
+        <div>
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Presupuestos</p>
+          <h1 className="text-2xl font-bold">Historial</h1>
+        </div>
+        <button
+          type="button"
+          onClick={cargar}
+          className="rounded-xl bg-acento px-4 py-2.5 text-sm font-bold text-marca-navy shadow-sm transition duration-200 hover:-translate-y-px hover:bg-amber-400"
+        >
+          Actualizar
+        </button>
       </div>
 
-      <div className="my-4 grid gap-3 sm:grid-cols-2">
-        <Input 
-          label="Buscar por cliente o vehículo" 
-          value={busqueda} 
-          onChange={(e) => setBusqueda(e.target.value)} 
-        />
-        
-        <Select 
-          label="Vendedor" 
-          value={vendedor} 
-          onChange={(e) => setVendedor(e.target.value)}
-        >
-          <option value="">Todos</option>
-          {vendedores.map((v) => (
-            <option key={v} value={v}>{v}</option>
-          ))}
-        </Select>
-      </div>
+      <section className="mb-5 rounded-[1.75rem] border border-slate-200/80 bg-white p-5 shadow-[0_18px_50px_-32px_rgba(15,23,42,0.35)] dark:border-slate-800 dark:bg-slate-900">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Input 
+            label="Buscar por cliente o vehículo" 
+            value={busqueda} 
+            onChange={(e) => setBusqueda(e.target.value)} 
+          />
+          
+          <Select 
+            label="Vendedor" 
+            value={vendedor} 
+            onChange={(e) => setVendedor(e.target.value)}
+          >
+            <option value="">Todos</option>
+            {vendedores.map((v) => (
+              <option key={v} value={v}>{v}</option>
+            ))}
+          </Select>
+        </div>
+      </section>
 
       {error && <p className="mb-3 text-sm text-orange-700 dark:text-orange-400">{error}</p>}
       {items === null && <p className="text-slate-500 dark:text-slate-400">Cargando…</p>}
       {items !== null && !error && filtrados.length === 0 && (
-        <p className="text-slate-500 dark:text-slate-400">
+        <div className="rounded-[1.75rem] border border-dashed border-slate-300 bg-white/60 px-5 py-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400">
           {items.length === 0 ? 'Todavía no hay presupuestos guardados.' : 'Ningún presupuesto coincide con el filtro.'}
-        </p>
+        </div>
       )}
 
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {filtrados.map((p) => (
-          <li key={p.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="font-bold">{p.cliente || 'Sin cliente'}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-300">{p.vehiculo || 'Sin vehículo'}</p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+          <li key={p.id} className="overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-[0_18px_50px_-32px_rgba(15,23,42,0.35)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_22px_55px_-34px_rgba(15,23,42,0.5)] dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-start justify-between gap-4 p-5">
+              <div className="min-w-0">
+                <p className="text-lg font-bold text-marca-navy dark:text-white">{p.cliente || 'Sin cliente'}</p>
+                <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">{p.vehiculo || 'Sin vehículo'}</p>
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                   {p.creadoEn ? p.creadoEn.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : 'Guardando…'}
                   {p.vendedorNombre && ` · ${p.vendedorNombre}`}
                 </p>
               </div>
-              <div className="text-right text-sm">
-                <p>Precio: <b>{money(p.precio, p.moneda)}</b></p>
-                <p>Saldo financiado: <b>{money(p.saldo, p.moneda)}</b></p>
+              <div className="grid min-w-52 gap-1 rounded-2xl bg-slate-50 px-4 py-3 text-right text-sm dark:bg-slate-950/60">
+                <p className="text-slate-500 dark:text-slate-400">Precio: <b className="text-marca-navy dark:text-white">{money(p.precio, p.moneda)}</b></p>
+                <p className="text-slate-500 dark:text-slate-400">Saldo financiado: <b className="text-marca-navy dark:text-white">{money(p.saldo, p.moneda)}</b></p>
               </div>
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 border-t border-slate-100 px-5 py-4 dark:border-slate-800">
               <button type="button" className={btn} onClick={() => descargarPdf(p.form, simular(p.form), p.creadoEn ?? new Date())}>
                 Descargar PDF
               </button>
-              <button type="button" className={btn} onClick={() => navigate('/', { state: { base: p.form } })}>
+              <button type="button" className={btn + ' bg-acento/10 border-acento/30 text-amber-900 dark:text-amber-300'} onClick={() => navigate('/', { state: { base: p.form } })}>
                 Usar como base
               </button>
             </div>

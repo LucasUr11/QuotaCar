@@ -20,7 +20,7 @@ export default function Resultado({ r }: { r: Simulacion }) {
             className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
           >
             <small className="block text-xs text-slate-500 dark:text-slate-400">{k}</small>
-            <b className={'text-lg ' + (i === 2 ? 'text-emerald-600 dark:text-emerald-400' : '')}>{v}</b>
+            <b className={'text-lg ' + (i === 2 ? 'text-teal-700 dark:text-marca-verde' : '')}>{v}</b>
           </div>
         ))}
       </div>

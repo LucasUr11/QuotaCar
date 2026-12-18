@@ -106,9 +106,19 @@ export default function Calculadora() {
       
       <button
         onClick={generar} disabled={guardando}
-        className="mt-4 rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700 disabled:opacity-60"
+        className="mt-5 inline-flex items-center justify-center gap-3 rounded-2xl bg-acento px-6 py-3.5 text-base font-bold text-marca-navy shadow-[0_10px_24px_-10px_rgba(245,158,11,0.75)] ring-1 ring-inset ring-amber-300/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-[0_14px_28px_-12px_rgba(245,158,11,0.9)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0"
       >
-        {guardando ? 'Guardando…' : 'Guardar y descargar PDF'}
+        {guardando ? (
+          <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle className="opacity-25" cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" />
+            <path className="opacity-80" d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+        ) : (
+          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
+        <span>{guardando ? 'Guardando…' : 'Guardar y descargar PDF'}</span>
       </button>
       
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
