@@ -1,7 +1,10 @@
 import type { Fila, Moneda } from '../types'
 
 export function money(x: number, moneda: Moneda): string {
-  const n = new Intl.NumberFormat('es-AR', { maximumFractionDigits: moneda === 'USD' ? 2 : 0 }).format(x)
+  const n = new Intl.NumberFormat('es-AR', {
+    minimumFractionDigits: moneda === 'USD' ? 2 : 0,
+    maximumFractionDigits: moneda === 'USD' ? 2 : 0,
+  }).format(x)
   return (moneda === 'USD' ? 'US$ ' : '$ ') + n
 }
 
