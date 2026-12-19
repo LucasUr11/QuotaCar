@@ -14,6 +14,7 @@ export interface FormState {
   efectivo: string
   usadoDesc: string
   usadoValor: string
+  usadoDetalle: UsadoDetalle
   monedaCuota: Moneda
   fx: string
   sistema: Sistema
@@ -68,5 +69,19 @@ export interface PresupuestoGuardado {
   precio: number
   anticipo: number
   saldo: number
+  resultado: Simulacion | null
   form: FormState
+}
+
+export interface UsadoDetalle {
+  marca: string
+  modelo: string
+  version: string
+  anio: string
+  dominio: string
+  kmReal: string
+  color: string
+  combustible: string
+  estado: string
+  observaciones: string
 }

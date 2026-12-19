@@ -1,4 +1,4 @@
-import type { ChangeEvent,InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import type { ChangeEvent,InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 import { formatearMiles } from '../lib/format'
 
 const base =
@@ -58,4 +58,14 @@ export function InputNumero({ onChange, ...props }: InputProps) {
     onChange?.(e)
   }
   return <Input inputMode="decimal" {...props} onChange={alCambiar} />
+}
+
+type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }
+export function Textarea({ label, ...props }: TextareaProps) {
+  return (
+    <div>
+      <label className={lbl}>{label}</label>
+      <textarea rows={4} className={base} {...props} />
+    </div>
+  )
 }

@@ -19,7 +19,8 @@ export async function guardarPresupuesto(form: FormState, r: Simulacion): Promis
     precio: r.precio,
     anticipo: r.anticipo,
     saldo: r.saldo,
-    form, // copia completa del formulario: permite regenerar el PDF y reutilizarlo como base
+    resultado: r, // lo que se calculó y se entregó al cliente, tal cual.-
+    form, // copia completa del formulario: permite regenerar el PDF y reutilizarlo como base.-
   })])
   return ref.id
 }
@@ -41,6 +42,7 @@ export async function listarPresupuestos(max = 100): Promise<PresupuestoGuardado
       precio: Number(x.precio) || 0,
       anticipo: Number(x.anticipo) || 0,
       saldo: Number(x.saldo) || 0,
+      resultado: (x.resultado as Simulacion | undefined) ?? null,
       form: { ...INICIAL, ...(x.form as Partial<FormState>) },
     }
   })

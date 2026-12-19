@@ -36,20 +36,20 @@ export function descargarPdf(f: FormState, r: Simulacion, fecha: Date = new Date
   kv('Anticipo total:', money(r.anticipo, m))
   kv('Saldo a financiar:', money(r.saldo, m))
   kv('Sistema:', SISTEMAS[f.sistema])
-  kv('Tasa:', `${f.tasa} % ${TASAS[f.tipoTasa]} (mensual: ${pct(r.r)})`)
+  kv('Tasa:', f.tipoTasa === 'tnm' ? `${f.tasa} % mensual` : `${f.tasa} % ${TASAS[f.tipoTasa]} (mensual: ${pct(r.r)})`)
   if (f.monedaPrecio !== f.monedaCuota && r.fx) kv('Cotización USD:', '$ ' + new Intl.NumberFormat('es-AR').format(r.fx))
 
   y += 4
-  const X = [L, 52, 112, 152]
+  const X = [L, 60, 125]
   d.setFont('helvetica', 'bold')
-  ;['Cuotas', 'Valor de la cuota', 'Total financiado', 'Interés total'].forEach((h, i) => d.text(h, X[i], y))
+  ;['Cuotas', 'Valor de la cuota', 'Total financiado'].forEach((h, i) => d.text(h, X[i], y))
   y += 2
   d.line(L, y, R, y)
   y += 7
   d.setFont('helvetica', 'normal')
   r.filas.forEach((fila) => {
     if (y > 270) { d.addPage(); y = 20 }
-    ;[String(fila.n), textoCuota(fila, m), money(fila.total, m), money(fila.interes, m)].forEach((t, i) => d.text(t, X[i], y))
+    ;[String(fila.n), textoCuota(fila, m), money(fila.total, m)].forEach((t, i) => d.text(t, X[i], y))
     y += 7
   })
 
