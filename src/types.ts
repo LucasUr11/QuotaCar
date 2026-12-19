@@ -52,11 +52,6 @@ export interface BlueInfo {
   fecha: string
 }
 
-export interface Empleado {
-  id: string,
-  nombre: string,
-}
-
 export interface PresupuestoGuardado {
   id: string
   creadoEn: Date | null
@@ -84,4 +79,14 @@ export interface UsadoDetalle {
   combustible: string
   estado: string
   observaciones: string
+}
+
+export type Rol = 'admin' | 'vendedor'
+
+export interface Usuario {
+  uid: string,
+  nombre: string,
+  apellido: string,
+  rol: Rol,
+  activo: boolean
 }

@@ -1,9 +1,13 @@
 import { HashRouter, Route, Routes } from 'react-router-dom'
+import { AuthProvider, useAuth } from './context/AuthContext'
 import Sidebar from './components/Sidebar'
+import Splash from './components/Splash'
 import Calculadora from './pages/Calculadora'
 import Historial from './pages/Historial'
+import Login from './pages/Login'
+import SinAcceso from './pages/SinAcceso'
 
-export default function App() {
+function Contenido() {
   return (
     <HashRouter>
       <div className="min-h-screen md:flex">
@@ -17,5 +21,21 @@ export default function App() {
         </div>
       </div>
     </HashRouter>
+  )
+}
+
+function Gate() {
+  const { estado, splash } = useAuth()
+  if (estado === 'cargando' || splash) return <Splash />
+  if (estado === 'sin-sesion') return <Login />
+  if (estado === 'sin-acceso') return <SinAcceso />
+  return <Contenido />
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <Gate />
+    </AuthProvider>
   )
 }

@@ -4,7 +4,7 @@ import { money } from '../lib/format'
 import type { ChangeEvent } from 'react'
 import { useState } from 'react'
 import ModalUsado from './ModalUsado'
-import type { BlueInfo, FormState, Empleado } from '../types'
+import type { BlueInfo, FormState } from '../types'
 
 const PLAZOS = [6, 12, 18, 24, 36, 48, 60]
 
@@ -14,7 +14,6 @@ interface Props {
   blue: BlueInfo
   onActualizarBlue: () => void
   onUsarBlue: (venta: number) => void
-  empleados: Empleado[]
 }
 
 function textoBlue(b: BlueInfo): string {
@@ -26,7 +25,7 @@ function textoBlue(b: BlueInfo): string {
   return 'No se pudo traer el dólar blue. Cargalo a mano.'
 }
 
-export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue, empleados }: Props) {
+export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue }: Props) {
 
   const [modalUsado, setModalUsado] = useState(false)
   const tieneDetalle = Object.values(form.usadoDetalle).some(Boolean)
@@ -60,20 +59,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
           onChange={on}
         />
 
-        <Select
-          label="Vendedor"
-          name="vendId"
-          value={form.vendId}
-          onChange={(e) => {
-            const emp = empleados.find((x) => x.id === e.target.value)
-            set({ vendId: emp?.id ?? '', vend: emp?.nombre ?? '' })
-          }}
-        >
-          <option value="">Elegí un vendedor</option>
-          {empleados.map((e) => (
-            <option key={e.id} value={e.id}>{e.nombre}</option>
-          ))}
-        </Select>
+        <Input label="Vendedor" value={form.vend} readOnly />
 
         <Input
           label="Vehículo a llevar"

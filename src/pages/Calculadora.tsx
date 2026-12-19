@@ -8,7 +8,8 @@ import { numeroAEntrada } from '../lib/format'
 import { INICIAL, limpiar } from '../lib/formulario'
 import { guardarPresupuesto } from '../data/presupuestos'
 import { useDolarBlue } from '../hooks/useDolarBlue'
-import { useEmpleados } from '../hooks/useEmpleados'
+import { useAuth } from '../context/AuthContext'
+import { nombreCompleto } from '../data/usuarios'
 import type { FormState } from '../types'
 
 function leerPerfil(): Partial<FormState> {
@@ -23,7 +24,7 @@ export default function Calculadora() {
   const set = (p: Partial<FormState>) => setForm((f) => ({ ...f, ...p }))
   const r = useMemo(() => simular(form), [form])
   const { blue, actualizar } = useDolarBlue()
-  const empleados = useEmpleados()
+  const { usuario } = useAuth()
 
   const actualizarBlue = async () => {
     const v = await actualizar()
@@ -50,17 +51,16 @@ export default function Calculadora() {
   }, [location.key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Si el vendedor recordado ya no está en la lista, se descarta.
+  // El vendedor es quien tiene la sesión iniciada.
   useEffect(() => {
-    if (!empleados.length) return
-    const valido = empleados.some((e) => e.id === form.vendId)
-    if (!valido && (form.vendId || form.vend)) set({ vendId: '', vend: '' })
-  }, [empleados, form.vendId, form.vend])
+    if (usuario) set({ vendId: usuario.uid, vend: nombreCompleto(usuario) })
+  }, [usuario])
 
   useEffect(() => {
     try {
-      localStorage.setItem('cf_perfil', JSON.stringify({ conc: form.conc, vend: form.vend, vendId: form.vendId }))
+      localStorage.setItem('cf_perfil', JSON.stringify({ conc: form.conc }))
     } catch { /* sin storage */ }
-  }, [form.conc, form.vend, form.vendId])
+  }, [form.conc])
 
   const generar = async () => {
     if (!r.precio) return setMsg({ ok: false, texto: 'Cargá el precio del vehículo para generar el PDF.' })
@@ -86,24 +86,23 @@ export default function Calculadora() {
     <main hidden={location.pathname !== '/'} className="mx-auto max-w-5xl p-4">
       <h1 className="text-2xl font-bold">Calculadora de financiación</h1>
       <p className="mb-4 text-slate-500 dark:text-slate-400">Elegí las opciones que mejor se adapten a cada cliente. El resultado se actualiza solo.</p>
-      
-      <Formulario 
-        form={form} 
-        set={set} 
-        blue={blue} 
-        onActualizarBlue={actualizarBlue} 
-        onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })} 
-        empleados={empleados} 
+
+      <Formulario
+        form={form}
+        set={set}
+        blue={blue}
+        onActualizarBlue={actualizarBlue}
+        onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })}
       />
 
       <Resultado r={r} />
-      
+
       {msg && (
         <p className={'mt-2 text-sm ' + (msg.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-orange-700 dark:text-orange-400')}>
           {msg.texto}
         </p>
       )}
-      
+
       <button
         onClick={generar} disabled={guardando}
         className="mt-5 inline-flex items-center justify-center gap-3 rounded-2xl bg-acento px-6 py-3.5 text-base font-bold text-marca-navy shadow-[0_10px_24px_-10px_rgba(245,158,11,0.75)] ring-1 ring-inset ring-amber-300/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-[0_14px_28px_-12px_rgba(245,158,11,0.9)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0"
@@ -120,7 +119,7 @@ export default function Calculadora() {
         )}
         <span>{guardando ? 'Guardando…' : 'Guardar y descargar PDF'}</span>
       </button>
-      
+
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
         Valores orientativos, sujetos a aprobación crediticia. No incluyen gastos de otorgamiento, sellados ni seguros.
       </p>
