@@ -13,7 +13,7 @@ export default function Resultado({ r }: { r: Simulacion }) {
   
   return (
     <>
-      <div className="my-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="my-4 grid gap-3 min-[380px]:grid-cols-2 md:grid-cols-4">
         {cajas.map(([k, v], i) => (
           <div 
             key={k} 

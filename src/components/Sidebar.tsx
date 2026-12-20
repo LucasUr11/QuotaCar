@@ -9,25 +9,27 @@ const link = ({ isActive }: { isActive: boolean }) =>
 
 export default function Sidebar() {
   return (
-    <nav className="flex items-center gap-2 bg-marca-navy p-3 shadow-[12px_0_40px_-30px_rgba(15,23,42,0.8)] md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:flex-col md:items-stretch md:p-5">
-      <div className="mr-1 flex items-center rounded-2xl bg-white/5 px-3 py-2 md:mb-8 md:mr-0 md:px-4 md:py-4">
+    <nav className="flex flex-wrap items-center gap-2 bg-marca-navy p-3 shadow-[0_12px_40px_-30px_rgba(15,23,42,0.8)] md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:flex-col md:flex-nowrap md:items-stretch md:p-5">
+      <div className="mx-auto flex items-center justify-center rounded-2xl bg-white/5 px-3 py-2 md:mx-0 md:mb-8 md:w-full md:px-4 md:py-4">
         <img src={logoBlanco} alt="QuotaCar" className="h-8 w-auto md:h-auto md:w-full" />
       </div>
-      <NavLink
-        to="/" end
-        className={link}
-      >
-        <span className="mr-3 text-lg" aria-hidden="true">+</span>
-        <span>Nuevo presupuesto</span>
-      </NavLink>
+      <div className="grid w-full grid-cols-2 gap-2 md:contents">
+        <NavLink
+          to="/" end
+          className={({ isActive }) => link({ isActive }) + ' justify-center px-2 md:justify-start md:px-4'}
+        >
+          <span className="mr-2 text-lg md:mr-3" aria-hidden="true">+</span>
+          <span className="text-center md:text-left">Nuevo presupuesto</span>
+        </NavLink>
 
-      <NavLink
-        to="/historial"
-        className={link}
-      >
-        <span className="mr-3 text-lg" aria-hidden="true">≡</span>
-        <span>Historial</span>
-      </NavLink>
+        <NavLink
+          to="/historial"
+          className={({ isActive }) => link({ isActive }) + ' justify-center px-2 md:justify-start md:px-4'}
+        >
+          <span className="mr-2 text-lg md:mr-3" aria-hidden="true">≡</span>
+          <span>Historial</span>
+        </NavLink>
+      </div>
     </nav>
   )
 }
