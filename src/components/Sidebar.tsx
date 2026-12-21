@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom'
 import logoBlanco from '../assets/logo-quotacar-blanco.png'
 import { useAuth } from '../context/AuthContext'
 import { nombreCompleto } from '../data/usuarios'
+import Avatar from './Avatar'
 
 const favicon = '/favicon.png'
 
@@ -120,11 +121,17 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
             <span className="min-w-0 overflow-hidden whitespace-nowrap">Historial</span>
           </span>
         </NavLink>
+
+        <NavLink to="/perfil" className={link}>Mi perfil</NavLink>
+
       </div>
       {usuario && (
         <div className="mt-auto flex items-center gap-2 text-sm text-slate-300 md:flex-col md:items-stretch md:border-t md:border-white/10 md:pt-4">
           <div className={abierto ? 'min-w-0' : 'hidden'}>
-            <p className="truncate font-medium text-white">{nombreCompleto(usuario)}</p>
+            <div className="flex items-center gap-2">
+              <Avatar nombre={usuario.nombre} apellido={usuario.apellido} foto={usuario.foto} className="h-9 w-9" />
+              <p className="font-medium text-white">{nombreCompleto(usuario)}</p>
+            </div>
             <p className="hidden text-xs capitalize md:block">{usuario.rol}</p>
           </div>
           <button

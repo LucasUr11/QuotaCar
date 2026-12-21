@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import type { ReactNode } from 'react'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { auth } from '../lib/firebase'
-import { obtenerUsuario } from '../data/usuarios'
+import { obtenerUsuario, guardarPerfil } from '../data/usuarios'
 import type { Usuario } from '../types'
 
 type Estado = 'cargando' | 'sin-sesion' | 'sin-acceso' | 'listo'
@@ -12,6 +12,7 @@ interface AuthValor {
     splash: boolean
     usuario: Usuario | null
     ingresar: (usuario: string, clave: string) => Promise<void>
+    actualizarPerfil: (d: { nombre: string; apellido: string; foto: string }) => Promise<void>
     salir: () => Promise<void>
 }
 
@@ -68,7 +69,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const salir = useCallback(() => signOut(auth), [])
 
-    return <Ctx.Provider value={{ estado, splash, usuario, ingresar, salir }}>{children}</Ctx.Provider>
+    const actualizarPerfil = useCallback(
+        async (d: { nombre: string; apellido: string; foto: string; }) => {
+            if (!usuario) return
+            await guardarPerfil(usuario.uid, d)
+            setUsuario({ ...usuario, ...d})
+        },
+        [usuario],
+    )
+
+    return <Ctx.Provider value={{ estado, splash, usuario, ingresar, salir, actualizarPerfil }}>{children}</Ctx.Provider>
 }
 
 export function useAuth(): AuthValor {

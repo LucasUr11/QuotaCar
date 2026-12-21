@@ -88,5 +88,6 @@ export interface Usuario {
   nombre: string,
   apellido: string,
   rol: Rol,
-  activo: boolean
+  activo: boolean,
+  foto: string,
 }

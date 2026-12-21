@@ -7,6 +7,7 @@ import Calculadora from './pages/Calculadora'
 import Historial from './pages/Historial'
 import Login from './pages/Login'
 import SinAcceso from './pages/SinAcceso'
+import Perfil from './pages/Perfil'
 
 function Contenido() {
   const [sidebarVisible, setSidebarVisible] = useState(true)
@@ -19,6 +20,7 @@ function Contenido() {
           <Calculadora />
           <Routes>
             <Route path="/historial" element={<Historial />} />
+            <Route path="/perfil" element={<Perfil />} /> 
             <Route path="*" element={null} />
           </Routes>
         </div>
