@@ -11,20 +11,19 @@ type SidebarProps = {
 }
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  'relative flex items-center justify-center rounded-2xl py-3 pl-2 pr-2 text-sm font-semibold transition-[gap,background-color,color,box-shadow] duration-300 ease-out md:justify-start md:pl-[26px] md:pr-4 ' +
+  'relative flex cursor-pointer items-center justify-center rounded-2xl py-3 pl-2 pr-2 text-sm font-semibold transition-[gap,background-color,color,box-shadow] duration-300 ease-out md:justify-start md:pl-[26px] md:pr-4 ' +
   (isActive
     ? 'bg-acento text-marca-navy shadow-[0_10px_24px_-12px_rgba(245,158,11,0.9)]'
     : 'text-slate-300 hover:bg-white/10 hover:text-white')
 
-export default function Sidebar() {
+export default function Sidebar({ abierto, onToggle }: SidebarProps) {
 
   const { usuario, salir } = useAuth()
 
-const label = (abierto: boolean) =>
-  'grid overflow-hidden text-left transition-[grid-template-columns,opacity] duration-300 ease-out motion-reduce:transition-none ' +
-  (abierto ? 'grid-cols-[1fr] opacity-100' : 'grid-cols-[0fr] opacity-0')
+  const label = (abierto: boolean) =>
+    'grid overflow-hidden text-left transition-[grid-template-columns,opacity] duration-300 ease-out motion-reduce:transition-none ' +
+    (abierto ? 'grid-cols-[1fr] opacity-100' : 'grid-cols-[0fr] opacity-0')
 
-export default function Sidebar({ abierto, onToggle }: SidebarProps) {
   return (
     <nav
       className={
@@ -62,7 +61,7 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
           type="button"
           onClick={onToggle}
           className={
-            'grid shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 text-slate-200 shadow-sm transition-[width,height,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-amber-300/60 hover:bg-amber-300 hover:text-marca-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 motion-reduce:transition-none ' +
+            'grid shrink-0 cursor-pointer place-items-center rounded-xl border border-white/15 bg-white/10 text-slate-200 shadow-sm transition-[width,height,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-amber-300/60 hover:bg-amber-300 hover:text-marca-navy focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 motion-reduce:transition-none ' +
             (abierto ? 'h-10 w-10 md:h-9 md:w-9' : 'h-10 w-10 md:h-8 md:w-8')
           }
           aria-label={abierto ? 'Cerrar barra lateral' : 'Abrir barra lateral'}
@@ -122,25 +121,30 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
           </span>
         </NavLink>
       </div>
-      <NavLink
-        to="/historial"
-        className={link}
-      >
-        <span className="mr-3 text-lg" aria-hidden="true">≡</span>
-        <span>Historial</span>
-      </NavLink>
-
       {usuario && (
-        <div className="ml-auto flex items-center gap-3 text-sm text-slate-300 md:ml-0 md:mt-auto md:flex-col md:items-start md:gap-1 md:border-t md:border-white/10 md:pt-4">
-          <div>
-            <p className="font-medium text-white">{nombreCompleto(usuario)}</p>
+        <div className="mt-auto flex items-center gap-2 text-sm text-slate-300 md:flex-col md:items-stretch md:border-t md:border-white/10 md:pt-4">
+          <div className={abierto ? 'min-w-0' : 'hidden'}>
+            <p className="truncate font-medium text-white">{nombreCompleto(usuario)}</p>
             <p className="hidden text-xs capitalize md:block">{usuario.rol}</p>
           </div>
-          <button type="button" onClick={() => void salir()} className="rounded-md border border-white/20 px-3 py-1.5 text-xs font-medium hover:bg-white/10">
-            Cerrar sesión
+          <button
+            type="button"
+            onClick={() => void salir()}
+            className="grid h-9 cursor-pointer place-items-center rounded-md border border-white/20 px-2 text-xs font-medium transition hover:bg-white/10 md:w-full"
+            aria-label="Cerrar sesión"
+            title="Cerrar sesión"
+          >
+            {abierto ? (
+              <span>Cerrar sesión</span>
+            ) : (
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
           </button>
         </div>
       )}
     </nav>
   )
 }
+

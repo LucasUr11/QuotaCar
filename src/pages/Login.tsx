@@ -47,7 +47,7 @@ export default function Login() {
         {error && <p className="mt-3 text-sm text-orange-700 dark:text-orange-400">{error}</p>}
         <button
           type="submit" disabled={enviando}
-          className="mt-5 w-full rounded-lg bg-acento px-5 py-3 font-bold text-marca-navy hover:bg-amber-400 disabled:opacity-60"
+          className="mt-5 w-full cursor-pointer rounded-lg bg-acento px-5 py-3 font-bold text-marca-navy hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {enviando ? 'Ingresando…' : 'Ingresar'}
         </button>

@@ -9,7 +9,7 @@ import type { PresupuestoGuardado } from '../types'
 import DetallePresupuesto from '../components/DetallePresupuesto'
 
 const btn =
-  'rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-px hover:border-amber-300 hover:text-marca-navy dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-500/60'
+  'cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition duration-200 hover:-translate-y-px hover:border-amber-300 hover:text-marca-navy dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-amber-500/60'
 
 export default function Historial() {
   const [items, setItems] = useState<PresupuestoGuardado[] | null>(null)
@@ -55,7 +55,7 @@ export default function Historial() {
         <button
           type="button"
           onClick={cargar}
-          className="rounded-xl bg-acento px-4 py-2.5 text-sm font-bold text-marca-navy shadow-sm transition duration-200 hover:-translate-y-px hover:bg-amber-400"
+          className="cursor-pointer rounded-xl bg-acento px-4 py-2.5 text-sm font-bold text-marca-navy shadow-sm transition duration-200 hover:-translate-y-px hover:bg-amber-400"
         >
           Actualizar
         </button>

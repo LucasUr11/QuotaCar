@@ -10,7 +10,7 @@ interface Props {
 }
 
 const btn =
-    'rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
+    'cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800'
 
 export default function ModalUsado({ valor, onGuardar, onCerrar }: Props) {
     const ref = useRef<HTMLDialogElement>(null)
@@ -73,7 +73,7 @@ export default function ModalUsado({ valor, onGuardar, onCerrar }: Props) {
                     <button type="button" onClick={onCerrar} className={btn}>Cancelar</button>
                     <button
                         type="button" onClick={() => onGuardar(d)}
-                        className="rounded-lg bg-acento px-4 py-2 text-sm font-bold text-marca-navy hover:bg-amber-400"
+                        className="cursor-pointer rounded-lg bg-acento px-4 py-2 text-sm font-bold text-marca-navy hover:bg-amber-400"
                     >
                         Guardar datos
                     </button>

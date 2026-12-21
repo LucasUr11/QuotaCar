@@ -11,7 +11,7 @@ export default function SinAcceso() {
                 </p>
                 <button
                     type="button" onClick={() => void salir()}
-                    className="mt-5 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+                    className="mt-5 cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
                 >
                     Cerrar sesión
                 </button>

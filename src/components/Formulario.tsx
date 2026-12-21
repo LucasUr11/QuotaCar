@@ -112,7 +112,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
             <InputNumero label="Valor tomado (en la moneda del precio)" name="usadoValor" value={form.usadoValor} onChange={on} />
             <button
               type="button" onClick={() => setModalUsado(true)}
-              className="mt-3 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+              className="mt-3 cursor-pointer rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
               {tieneDetalle ? 'Editar datos internos del usado' : 'Cargar datos internos del usado'}
             </button>
@@ -144,7 +144,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
               type="button"
               onClick={onActualizarBlue}
               disabled={blue.estado === 'cargando'}
-              className="rounded-xl bg-white px-3 py-2 font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-px hover:text-marca-navy disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
+              className="cursor-pointer rounded-xl bg-white px-3 py-2 font-semibold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-px hover:text-marca-navy disabled:cursor-not-allowed disabled:opacity-50 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700"
             >
               {blue.estado === 'error' ? 'Reintentar' : 'Actualizar blue'}
             </button>
@@ -152,7 +152,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
               <button
                 type="button"
                 onClick={() => onUsarBlue(blue.venta as number)}
-                className="rounded-xl bg-acento/15 px-3 py-2 font-semibold text-amber-800 transition hover:bg-acento/25 dark:text-amber-300"
+                className="cursor-pointer rounded-xl bg-acento/15 px-3 py-2 font-semibold text-amber-800 transition hover:bg-acento/25 dark:text-amber-300"
               >
                 Usar último guardado
               </button>

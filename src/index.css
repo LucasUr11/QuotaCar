@@ -7,3 +7,38 @@
     --color-acento: #f59e0b;
     --color-fondo: #f1f5f9;
 }
+
+@keyframes cargando {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+dialog {
+  overscroll-behavior: contain;
+}
