@@ -83,8 +83,8 @@ export default function Calculadora() {
 
   return (
     // Se mantiene montada (solo oculta) para no perder lo cargado al ir al historial.
-    <main hidden={location.pathname !== '/'} className="mx-auto max-w-5xl p-4">
-      <h1 className="text-2xl font-bold">Calculadora de financiación</h1>
+    <main hidden={location.pathname !== '/'} className="mx-auto max-w-5xl p-3 sm:p-4">
+      <h1 className="text-xl font-bold sm:text-2xl">Calculadora de financiación</h1>
       <p className="mb-4 text-slate-500 dark:text-slate-400">Elegí las opciones que mejor se adapten a cada cliente. El resultado se actualiza solo.</p>
 
       <Formulario
@@ -105,7 +105,7 @@ export default function Calculadora() {
 
       <button
         onClick={generar} disabled={guardando}
-        className="mt-5 inline-flex items-center justify-center gap-3 rounded-2xl bg-acento px-6 py-3.5 text-base font-bold text-marca-navy shadow-[0_10px_24px_-10px_rgba(245,158,11,0.75)] ring-1 ring-inset ring-amber-300/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-[0_14px_28px_-12px_rgba(245,158,11,0.9)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0"
+        className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-acento px-5 py-3.5 text-center text-base font-bold text-marca-navy shadow-[0_10px_24px_-10px_rgba(245,158,11,0.75)] ring-1 ring-inset ring-amber-300/60 transition-all duration-200 hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-[0_14px_28px_-12px_rgba(245,158,11,0.9)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:hover:translate-y-0 sm:w-auto sm:px-6"
       >
         {guardando ? (
           <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">

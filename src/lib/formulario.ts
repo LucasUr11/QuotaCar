@@ -8,7 +8,7 @@ export const USADO_VACIO: UsadoDetalle = {
 export const INICIAL: FormState = {
   conc: '', cli: '', vend: '', vendId: '', veh: '', precio: '', monedaPrecio: 'ARS',
   anticipoTipo: 'ef', efectivo: '', usadoDesc: '', usadoValor: '', usadoDetalle: USADO_VACIO,
-  monedaCuota: 'ARS', fx: '', sistema: 'fr', tipoTasa: 'tna', tasa: '',
+  monedaCuota: 'ARS', fx: '', sistema: 'di', tipoTasa: 'tna', tasa: '',
   plazos: [12, 24, 36], plazoExtra: '', validez: '3',
 }
 

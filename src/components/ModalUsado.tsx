@@ -36,7 +36,7 @@ export default function ModalUsado({ valor, onGuardar, onCerrar }: Props) {
                     Esta información queda guardada con el presupuesto, pero no aparece en el PDF.
                 </p>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                     <Input label="Marca" name="marca" value={d.marca} onChange={on} />
                     <Input label="Modelo" name="modelo" value={d.modelo} onChange={on} />
                     <Input label="Versión" name="version" value={d.version} onChange={on} />
@@ -55,7 +55,7 @@ export default function ModalUsado({ valor, onGuardar, onCerrar }: Props) {
                         <option>Híbrido</option>
                         <option>Eléctrico</option>
                     </Select>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                         <Select label="Estado general" name="estado" value={d.estado} onChange={on}>
                             <option value="">Sin especificar</option>
                             <option>Excelente</option>
@@ -64,12 +64,12 @@ export default function ModalUsado({ valor, onGuardar, onCerrar }: Props) {
                             <option>Necesita reparaciones</option>
                         </Select>
                     </div>
-                    <div className="col-span-2">
+                    <div className="sm:col-span-2">
                         <Textarea label="Observaciones" name="observaciones" value={d.observaciones} onChange={on} placeholder="Detalles, reparaciones pendientes, documentación, etc." />
                     </div>
                 </div>
 
-                <div className="mt-5 flex justify-end gap-2">
+                <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                     <button type="button" onClick={onCerrar} className={btn}>Cancelar</button>
                     <button
                         type="button" onClick={() => onGuardar(d)}

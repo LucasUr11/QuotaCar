@@ -46,8 +46,8 @@ export default function Historial() {
   }, [items, vendedor, busqueda])
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
-      <div className="mb-5 flex items-center justify-between gap-3 rounded-[1.75rem] bg-marca-navy px-5 py-5 text-white shadow-[0_18px_50px_-32px_rgba(15,23,42,0.65)]">
+    <main className="mx-auto max-w-5xl p-3 sm:p-4">
+      <div className="mb-5 flex flex-col items-stretch justify-between gap-3 rounded-[1.75rem] bg-marca-navy px-4 py-5 text-white shadow-[0_18px_50px_-32px_rgba(15,23,42,0.65)] sm:flex-row sm:items-center sm:px-5">
         <div>
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Presupuestos</p>
           <h1 className="text-2xl font-bold">Historial</h1>
@@ -110,7 +110,7 @@ export default function Historial() {
                 </p>
               </div>
 
-              <div className="grid min-w-52 gap-1 rounded-2xl bg-slate-50 px-4 py-3 text-right text-sm dark:bg-slate-950/60">
+              <div className="grid w-full gap-1 rounded-2xl bg-slate-50 px-4 py-3 text-left text-sm sm:w-auto sm:min-w-52 sm:text-right dark:bg-slate-950/60">
                 <p className="text-slate-500 dark:text-slate-400">Precio: <b className="text-marca-navy dark:text-white">{money(p.precio, p.moneda)}</b></p>
                 <p className="text-slate-500 dark:text-slate-400">Saldo financiado: <b className="text-marca-navy dark:text-white">{money(p.saldo, p.moneda)}</b></p>
               </div>

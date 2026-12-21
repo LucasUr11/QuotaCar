@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import Sidebar from './components/Sidebar'
@@ -8,10 +9,12 @@ import Login from './pages/Login'
 import SinAcceso from './pages/SinAcceso'
 
 function Contenido() {
+  const [sidebarVisible, setSidebarVisible] = useState(true)
+
   return (
     <HashRouter>
-      <div className="min-h-screen md:flex">
-        <Sidebar />
+      <div className="min-h-screen md:flex md:items-stretch">
+        <Sidebar abierto={sidebarVisible} onToggle={() => setSidebarVisible((visible) => !visible)} />
         <div className="min-w-0 flex-1">
           <Calculadora />
           <Routes>

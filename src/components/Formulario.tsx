@@ -69,7 +69,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
           placeholder="Ej: Toyota Hilux SRV 2024"
         />
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 min-[380px]:grid-cols-2">
           <InputNumero
             label="Precio"
             name="precio"
@@ -173,7 +173,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
           <option value="al">Alemán (cuota decreciente)</option>
         </Select>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 min-[380px]:grid-cols-2">
           <Select
             label="Tipo de tasa"
             name="tipoTasa"
