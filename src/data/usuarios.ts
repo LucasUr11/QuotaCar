@@ -17,6 +17,7 @@ export async function obtenerUsuario(uid: string): Promise<Usuario | null> {
         rol: x.rol === 'admin' ? 'admin' : 'vendedor',
         activo: x.activo === true,
         foto: String(x.foto ?? ''),
+        sucursalId: String(x.sucursalId ?? ''),
     }
 }
 

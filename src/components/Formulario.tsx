@@ -4,7 +4,7 @@ import { money } from '../lib/format'
 import type { ChangeEvent } from 'react'
 import { useState } from 'react'
 import ModalUsado from './ModalUsado'
-import type { BlueInfo, FormState } from '../types'
+import type { BlueInfo, FormState, Sucursal } from '../types'
 
 const PLAZOS = [6, 12, 18, 24, 36, 48, 60]
 
@@ -14,6 +14,7 @@ interface Props {
   blue: BlueInfo
   onActualizarBlue: () => void
   onUsarBlue: (venta: number) => void
+  sucursales: Sucursal[],
 }
 
 function textoBlue(b: BlueInfo): string {
@@ -25,7 +26,7 @@ function textoBlue(b: BlueInfo): string {
   return 'No se pudo traer el dólar blue. Cargalo a mano.'
 }
 
-export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue }: Props) {
+export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBlue, sucursales }: Props) {
 
   const [modalUsado, setModalUsado] = useState(false)
   const tieneDetalle = Object.values(form.usadoDetalle).some(Boolean)
@@ -44,13 +45,23 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
   return (
     <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       <Card titulo="Presupuesto">
-        <Input
-          label="Concesionaria"
-          name="conc"
-          value={form.conc}
-          onChange={on}
-          placeholder="Nombre que sale en el PDF"
-        />
+        {sucursales.length > 0 ? (
+          <Select
+            label="Sucursal"
+            value={form.sucursal?.id ?? ''}
+            onChange={(e) => {
+              const s = sucursales.find((x) => x.id === e.target.value) ?? null
+              set({ sucursal: s, conc: s?.nombre ?? '' })
+            }}
+          >
+            <option value="">Elegí una sucursal</option>
+            {sucursales.map((s) => (
+              <option key={s.id} value={s.id}>{s.nombre}</option>
+            ))}
+          </Select>
+        ) : (
+          <Input label="Concesionaria" name="conc" value={form.conc} onChange={on} placeholder="Nombre que sale en el PDF" />
+        )}
 
         <Input
           label="Cliente"
@@ -106,6 +117,7 @@ export default function Formulario({ form, set, blue, onActualizarBlue, onUsarBl
             onChange={on}
           />
         )}
+
         {form.anticipoTipo !== 'ef' && (
           <>
             <Input label="Vehículo usado (como figura en el presupuesto)" name="usadoDesc" value={form.usadoDesc} onChange={on} placeholder="Ej: Volkswagen Gol 1.6" />

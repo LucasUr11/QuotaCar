@@ -3,6 +3,15 @@ export type Sistema = 'fr' | 'di' | 'al'
 export type TipoTasa = 'tna' | 'tea' | 'tnm'
 export type AnticipoTipo = 'ef' | 'us' | 'ambos'
 
+export interface Sucursal {
+  id: string
+  nombre: string
+  direccion: string
+  telefono: string
+  horarios: string
+  logo: string
+}
+
 export interface FormState {
   conc: string
   cli: string
@@ -15,6 +24,7 @@ export interface FormState {
   usadoDesc: string
   usadoValor: string
   usadoDetalle: UsadoDetalle
+  sucursal: Sucursal | null
   monedaCuota: Moneda
   fx: string
   sistema: Sistema
@@ -84,10 +94,11 @@ export interface UsadoDetalle {
 export type Rol = 'admin' | 'vendedor'
 
 export interface Usuario {
-  uid: string,
-  nombre: string,
-  apellido: string,
-  rol: Rol,
-  activo: boolean,
-  foto: string,
+  uid: string
+  nombre: string
+  apellido: string
+  rol: Rol
+  activo: boolean
+  foto: string
+  sucursalId: string
 }

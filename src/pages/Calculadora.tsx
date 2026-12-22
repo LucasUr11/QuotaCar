@@ -11,6 +11,7 @@ import { useDolarBlue } from '../hooks/useDolarBlue'
 import { useAuth } from '../context/AuthContext'
 import { nombreCompleto } from '../data/usuarios'
 import type { FormState } from '../types'
+import { useSucursales } from '../hooks/useSucursales'
 
 function leerPerfil(): Partial<FormState> {
   try { return JSON.parse(localStorage.getItem('cf_perfil') ?? 'null') || {} } catch { return {} }
@@ -25,6 +26,7 @@ export default function Calculadora() {
   const r = useMemo(() => simular(form), [form])
   const { blue, actualizar } = useDolarBlue()
   const { usuario } = useAuth()
+  const sucursales = useSucursales()
 
   const actualizarBlue = async () => {
     const v = await actualizar()
@@ -41,14 +43,40 @@ export default function Calculadora() {
   // "Usar como base" desde el historial: carga ese presupuesto, con el vendedor actual y el dólar del día.
   useEffect(() => {
     const base = (location.state as { base?: FormState } | null)?.base
+    
     if (!base) return
+    
+    const suc = sucursales.find((s) => s.id === base.sucursal?.id) ?? null
+    
+    setForm((f) => ({
+      ...INICIAL, ...base,
+      sucursal: suc, conc: suc?.nombre ?? (f.conc || base.conc), vend: f.vend, vendId: f.vendId,
+      fx: blue.venta ? numeroAEntrada(blue.venta) : '',
+    }))
+    
     setForm((f) => ({
       ...INICIAL, ...base,
       conc: f.conc || base.conc, vend: f.vend, vendId: f.vendId,
       fx: blue.venta ? numeroAEntrada(blue.venta) : '',
     }))
+    
     setMsg(null)
   }, [location.key]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!sucursales.length || form.sucursal) return
+    let guardada = ''
+    try { guardada = localStorage.getItem('cf_sucursal') ?? '' } catch { /* Sin storage */ }
+    const elegida =
+      sucursales.find((s) => s.id === (usuario?.sucursalId || guardada)) ??
+      (sucursales.length === 1 ? sucursales[0] : undefined)
+    if (elegida) set({ sucursal: elegida, conc: elegida.nombre })
+  }, [sucursales, usuario, form.sucursal])
+
+  useEffect(() => {
+    if (!form.sucursal) return
+    try { localStorage.setItem('cf_sucursal', form.sucursal.id) } catch { /* sin storage */ }
+  }, [form.sucursal])
 
   // Si el vendedor recordado ya no está en la lista, se descarta.
   // El vendedor es quien tiene la sesión iniciada.
@@ -75,7 +103,7 @@ export default function Calculadora() {
       setMsg({ ok: false, texto: 'El PDF se descargó, pero no se pudo guardar en el historial. El formulario se conservó para que puedas reintentar.' })
       return
     }
-    descargarPdf(form, r)
+    await descargarPdf(form, r)
     setForm(limpiar(form))
     setGuardando(false)
     setMsg({ ok: true, texto: 'Presupuesto guardado en el historial y PDF descargado.' })
@@ -93,6 +121,7 @@ export default function Calculadora() {
         blue={blue}
         onActualizarBlue={actualizarBlue}
         onUsarBlue={(v) => set({ fx: numeroAEntrada(v) })}
+        sucursales={sucursales}
       />
 
       <Resultado r={r} />

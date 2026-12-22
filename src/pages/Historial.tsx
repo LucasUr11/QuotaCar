@@ -117,7 +117,10 @@ export default function Historial() {
             </div>
 
             <div className="flex flex-wrap gap-2 border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-              <button type="button" className={btn} onClick={() => descargarPdf(p.form, p.resultado ?? simular(p.form), p.creadoEn ?? new Date())}>
+              <button 
+                type="button" 
+                className={btn} 
+                onClick={() => void descargarPdf(p.form, p.resultado ?? simular(p.form), p.creadoEn ?? new Date())}>
                 Descargar PDF
               </button>
               <button type="button" className={btn + ' bg-acento/10 border-acento/30 text-amber-900 dark:text-amber-300'} onClick={() => navigate('/', { state: { base: p.form } })}>
