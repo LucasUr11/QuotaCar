@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { ChevronLeft, CircleUserRound, History, LogOut, Plus } from 'lucide-react'
 import logoBlanco from '../assets/logo-quotacar-blanco.png'
 import { useAuth } from '../context/AuthContext'
 import { nombreCompleto } from '../data/usuarios'
@@ -28,7 +29,7 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
   return (
     <nav
       className={
-        'flex shrink-0 flex-col gap-2 overflow-hidden bg-marca-navy p-3 shadow-[0_12px_40px_-30px_rgba(15,23,42,0.8)] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:h-screen md:py-5 ' +
+        'flex shrink-0 flex-col gap-2 overflow-hidden bg-marca-navy p-3 shadow-[0_12px_40px_-30px_rgba(15,23,42,0.8)] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:sticky md:top-0 md:h-screen md:max-h-screen md:overflow-y-auto md:py-5 ' +
         (abierto ? 'md:w-64' : 'md:w-24')
       }
     >
@@ -69,32 +70,25 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
           aria-expanded={abierto}
           title={abierto ? 'Cerrar barra lateral' : 'Abrir barra lateral'}
         >
-          <svg
+          <ChevronLeft
             className={
               'h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ' +
               (abierto ? '' : 'rotate-180')
             }
-            viewBox="0 0 24 24"
-            fill="none"
+            strokeWidth={2}
             aria-hidden="true"
-          >
-            <path d="m15 18-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          />
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 md:mt-4 md:grid-cols-1">
+      <div className="grid grid-cols-3 gap-2 md:mt-4 md:grid-cols-1">
         <NavLink
           to="/" end
           className={({ isActive }) => link({ isActive }) + (abierto ? ' gap-2 md:gap-3' : ' gap-0')}
           aria-label={abierto ? undefined : 'Nuevo presupuesto'}
           title={abierto ? undefined : 'Nuevo presupuesto'}
         >
-          <span className="grid h-5 w-5 shrink-0 place-items-center" aria-hidden="true">
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-              <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </span>
+          <Plus className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span className={label(abierto)}>
             <span className="min-w-0 overflow-hidden whitespace-nowrap">Nuevo presupuesto</span>
           </span>
@@ -106,23 +100,23 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
           aria-label={abierto ? undefined : 'Historial'}
           title={abierto ? undefined : 'Historial'}
         >
-          <span className="grid h-5 w-5 shrink-0 place-items-center" aria-hidden="true">
-            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3 12a9 9 0 1 0 2.64-6.36M3 4v4.5h4.5M12 7.5V12l3 2"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          <History className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span className={label(abierto)}>
             <span className="min-w-0 overflow-hidden whitespace-nowrap">Historial</span>
           </span>
         </NavLink>
 
-        <NavLink to="/perfil" className={link}>Mi perfil</NavLink>
+        <NavLink
+          to="/perfil"
+          className={({ isActive }) => link({ isActive }) + (abierto ? ' gap-2 md:gap-3' : ' gap-0')}
+          aria-label={abierto ? undefined : 'Mi perfil'}
+          title={abierto ? undefined : 'Mi perfil'}
+        >
+          <CircleUserRound className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+          <span className={label(abierto)}>
+            <span className="min-w-0 overflow-hidden whitespace-nowrap">Mi perfil</span>
+          </span>
+        </NavLink>
 
       </div>
       {usuario && (
@@ -141,13 +135,10 @@ export default function Sidebar({ abierto, onToggle }: SidebarProps) {
             aria-label="Cerrar sesión"
             title="Cerrar sesión"
           >
-            {abierto ? (
-              <span>Cerrar sesión</span>
-            ) : (
-              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
+            <span className="flex items-center justify-center gap-2">
+              <LogOut className="h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              {abierto && <span>Cerrar sesión</span>}
+            </span>
           </button>
         </div>
       )}

@@ -14,7 +14,7 @@ function Contenido() {
 
   return (
     <HashRouter>
-      <div className="min-h-screen md:flex md:items-stretch">
+      <div className="min-h-screen md:flex md:items-start">
         <Sidebar abierto={sidebarVisible} onToggle={() => setSidebarVisible((visible) => !visible)} />
         <div className="min-w-0 flex-1">
           <Calculadora />
